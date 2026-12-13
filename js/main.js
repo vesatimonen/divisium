@@ -151,28 +151,28 @@ function parseOptions() {
                 break;
             case "FR":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Divisez la grille en régions de 3 cases de sorte que la somme des chiffres de chaque région soit égale à <span id=\"divisium-sum\">3</span>. Il n'y a qu'une seule solution.";
+                elements.instructions.innerHTML = "Divisez la grille en régions de trois cases de sorte que la somme des chiffres de chaque région soit égale à <span id=\"divisium-sum\">3</span>. Il n'y a qu'une seule solution.";
                 options.gameOverText            = "🏆 Tout est résolu ! 🏆";
                 options.gameOverLine            = "Vous avez résolu les {count} énigmes.";
                 options.solvedText              = "⭐ Résolu ! ⭐";
                 break;
             case "ES":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Divide la cuadrícula en regiones de 3 casillas de modo que los dígitos de cada región sumen <span id=\"divisium-sum\">3</span>. Solo hay una solución.";
+                elements.instructions.innerHTML = "Divide la cuadrícula en regiones de tres casillas de modo que los números de cada región sumen <span id=\"divisium-sum\">3</span>. Solo hay una solución.";
                 options.gameOverText            = "🏆 ¡Todo resuelto! 🏆";
                 options.gameOverLine            = "Has resuelto los {count} puzles.";
                 options.solvedText              = "⭐ ¡Resuelto! ⭐";
                 break;
             case "IT":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Dividi la griglia in regioni di 3 caselle in modo che la somma delle cifre di ogni regione sia <span id=\"divisium-sum\">3</span>. C'è una sola soluzione.";
+                elements.instructions.innerHTML = "Dividi la griglia in regioni di tre caselle in modo che la somma delle cifre di ogni regione sia <span id=\"divisium-sum\">3</span>. C'è una sola soluzione.";
                 options.gameOverText            = "🏆 Tutto risolto! 🏆";
                 options.gameOverLine            = "Hai risolto tutti i {count} puzzle.";
                 options.solvedText              = "⭐ Risolto! ⭐";
                 break;
             case "SV":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Dela in rutnätet i områden med tre rutor så att siffrorna i varje område blir <span id=\"divisium-sum\">3</span> tillsammans. Det finns bara en lösning.";
+                elements.instructions.innerHTML = "Dela in rutnätet i områden med tre rutor så att siffrorna i varje område tillsammans blir <span id=\"divisium-sum\">3</span>. Det finns bara en lösning.";
                 options.gameOverText            = "🏆 Allt löst! 🏆";
                 options.gameOverLine            = "Du löste alla {count} pussel.";
                 options.solvedText              = "⭐ Löst! ⭐";
