@@ -140,21 +140,54 @@ function parseOptions() {
 
     const languageOption = url.searchParams.get("language");
     if (languageOption != null) {
+        /* ISO 639-1 codes, same rule texts as package PDF, span = challenge sum */
         switch (languageOption) {
-            case "FIN":
+            case "DE":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Jaa ruudukko kolmen ruudun kokoisiin alueisiin niin, että jokaisen alueen numeroiden summa on <span id=\"divisium-sum\">3</span>. Ratkaisuja on vain yksi.";
-                options.gameOverText            = "🏆 Kaikki ratkaistu! 🏆";
-                options.gameOverLine            = "Ratkaisit kaikki {count} tehtävää.";
-                options.solvedText              = "⭐ Ratkaistu! ⭐";
+                elements.instructions.innerHTML = "Teile das Gitter so in Gebiete aus je drei Feldern auf, dass die Ziffern in jedem Gebiet zusammen <span id=\"divisium-sum\">3</span> ergeben. Es gibt nur eine Lösung.";
+                options.gameOverText            = "🏆 Alles gelöst! 🏆";
+                options.gameOverLine            = "Du hast alle {count} Rätsel gelöst.";
+                options.solvedText              = "⭐ Gelöst! ⭐";
                 break;
-            case "SWE":
+            case "FR":
                 options.language = languageOption;
-                elements.instructions.innerHTML = "Dela in rutnätet i områden med tre rutor så att siffrorna i varje område har summan <span id=\"divisium-sum\">3</span>. Lösningen är unik.";
+                elements.instructions.innerHTML = "Divisez la grille en régions de 3 cases de sorte que la somme des chiffres de chaque région soit égale à <span id=\"divisium-sum\">3</span>. Il n'y a qu'une seule solution.";
+                options.gameOverText            = "🏆 Tout est résolu ! 🏆";
+                options.gameOverLine            = "Vous avez résolu les {count} énigmes.";
+                options.solvedText              = "⭐ Résolu ! ⭐";
+                break;
+            case "ES":
+                options.language = languageOption;
+                elements.instructions.innerHTML = "Divide la cuadrícula en regiones de 3 casillas de modo que los dígitos de cada región sumen <span id=\"divisium-sum\">3</span>. Solo hay una solución.";
+                options.gameOverText            = "🏆 ¡Todo resuelto! 🏆";
+                options.gameOverLine            = "Has resuelto los {count} puzles.";
+                options.solvedText              = "⭐ ¡Resuelto! ⭐";
+                break;
+            case "IT":
+                options.language = languageOption;
+                elements.instructions.innerHTML = "Dividi la griglia in regioni di 3 caselle in modo che la somma delle cifre di ogni regione sia <span id=\"divisium-sum\">3</span>. C'è una sola soluzione.";
+                options.gameOverText            = "🏆 Tutto risolto! 🏆";
+                options.gameOverLine            = "Hai risolto tutti i {count} puzzle.";
+                options.solvedText              = "⭐ Risolto! ⭐";
+                break;
+            case "SV":
+                options.language = languageOption;
+                elements.instructions.innerHTML = "Dela in rutnätet i områden med tre rutor så att siffrorna i varje område blir <span id=\"divisium-sum\">3</span> tillsammans. Det finns bara en lösning.";
                 options.gameOverText            = "🏆 Allt löst! 🏆";
                 options.gameOverLine            = "Du löste alla {count} pussel.";
                 options.solvedText              = "⭐ Löst! ⭐";
                 break;
+            case "FI":
+                options.language = languageOption;
+                elements.instructions.innerHTML = "Jaa ruudukko kolmen ruudun alueisiin niin, että kunkin alueen numeroiden summa on <span id=\"divisium-sum\">3</span>. Ratkaisuja on vain yksi.";
+                options.gameOverText            = "🏆 Kaikki ratkaistu! 🏆";
+                options.gameOverLine            = "Ratkaisit kaikki {count} tehtävää.";
+                options.solvedText              = "⭐ Ratkaistu! ⭐";
+                break;
+        }
+        /* Page language for screen readers and translators */
+        if (options.language != "EN") {
+            document.documentElement.lang = options.language.toLowerCase();
         }
     }
 }
