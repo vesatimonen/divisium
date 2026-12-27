@@ -9,6 +9,10 @@ const BUTTON_WIDTH = 0.04;  /* Part of dottium cell */
 const BUTTON_CELLS = 8.65;  /* Dottium screen width in cells */
 const BUTTON_MAX_WIDTH = 1.7; /* Max in CSS px, as dottium */
 
+/* Thin dashed lines between cells, same as SVG print, parts of cell */
+const GRID_WIDTH = 0.01; /* SVG 0.1 of 10 mm cell */
+const GRID_DASH  = [0.05, 0.15, 0.10, 0.15, 0.10, 0.15, 0.10, 0.15, 0.05, 0.0]; /* Half dash at corners */
+
 /* Title, buttons, info and instructions grow with board */
 const ELEMENT_SCALE_BASE_CELL = 47;  /* Cell size where scale is 1, same screen as dottium 50 */
 const ELEMENT_SCALE_MAX       = 1.3; /* Biggest scale */
@@ -16,7 +20,7 @@ const ELEMENT_SCALE_MAX       = 1.3; /* Biggest scale */
 /*****************************************************************************
  * Canvas colors
  *****************************************************************************/
-/* Dark color for walls, dots and text */
+/* Dark color for walls, grid and text */
 const INK_COLOR = "#1C2B3A";
 
 /*****************************************************************************
@@ -107,6 +111,36 @@ function uiValuesDraw(context, board) {
 }
 
 
+/* Draw thin dashed lines between cells, pattern repeats once per cell */
+function uiGridDraw(context, board) {
+    const pixelRatio = window.devicePixelRatio || 1;
+    const gridWidth  = Math.max(1, Math.round(GRID_WIDTH * globals.cellSize * pixelRatio)) / pixelRatio; /* Whole device pixels */
+    const gridShift  = uiLineShift(gridWidth);
+
+    context.save();
+    context.translate(gridShift, gridShift); /* Odd width sits on whole pixels */
+    context.beginPath();
+    context.lineWidth   = gridWidth;
+    context.strokeStyle = INK_COLOR;
+    context.setLineDash(GRID_DASH.map(part => part * globals.cellSize));
+
+    /* Vertical lines */
+    for (let x = 1; x < board.width; x++) {
+        context.moveTo(globals.cellSize * x, 0);
+        context.lineTo(globals.cellSize * x, globals.cellSize * board.height);
+    }
+
+    /* Horizontal lines */
+    for (let y = 1; y < board.height; y++) {
+        context.moveTo(0, globals.cellSize * y);
+        context.lineTo(globals.cellSize * board.width, globals.cellSize * y);
+    }
+
+    context.stroke();
+    context.restore(); /* Dash off for walls */
+}
+
+
 function uiElementsRedraw(board) {
     const context = elements.canvas.getContext('2d');
 
@@ -121,23 +155,14 @@ function uiElementsRedraw(board) {
     const margin = uiBoardMargin();
     context.translate(margin, margin);
 
-    /* Draw digits under dots and walls */
+    /* Draw grid and digits under walls */
+    uiGridDraw(context, board);
     uiValuesDraw(context, board);
 
-    /* Odd width lines move half pixel to sit on whole pixels, dots follow lines */
+    /* Odd width lines move half pixel to sit on whole pixels */
     context.save();
     const lineShift = uiLineShift(globals.frameWidth);
     context.translate(lineShift, lineShift);
-
-    /* Draw dots */
-    for (let y = 0; y <= board.height; y++) {
-        for (let x = 0; x <= board.width; x++) {
-            context.beginPath();
-            context.arc(globals.cellSize * x, globals.cellSize * y, globals.frameWidth, 0, 2 * Math.PI, false); /* Dot twice line width */
-            context.fillStyle = INK_COLOR;
-            context.fill();
-        }
-    }
 
     /* Draw walls */
     context.beginPath();
@@ -185,7 +210,7 @@ function uiBoardRedraw(board) {
         }
     }
 
-    /* Redraw dots and walls */
+    /* Redraw grid and walls */
     uiElementsRedraw(board);
 
     /* Redraw info */
