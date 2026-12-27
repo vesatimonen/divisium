@@ -261,12 +261,22 @@ function uiFrameBlend(cellSize) {
 
 
 /*****************************************************************************
- * Frame line width snapped to whole device pixels, at least 1
+ * Frame line width snapped to odd whole device pixels, at least 1
  *****************************************************************************/
 function uiFrameWidth(cellSize) {
     const pixelRatio  = window.devicePixelRatio || 1;
-    const frameWidth  = uiFrameBlend(cellSize);
-    const framePixels = Math.max(1, Math.round(frameWidth * pixelRatio));
+    const frameWidth  = uiFrameBlend(cellSize) * pixelRatio; /* In device pixels */
+    let   framePixels = Math.round(frameWidth);
+
+    /* Odd count centers the one pixel dashed line, go to nearer odd, tie goes thinner */
+    if (framePixels % 2 === 0) {
+        if (frameWidth > framePixels) {
+            framePixels += 1;
+        } else {
+            framePixels -= 1;
+        }
+    }
+    framePixels = Math.max(1, framePixels);
 
     return framePixels / pixelRatio;
 }
