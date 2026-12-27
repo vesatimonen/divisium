@@ -9,9 +9,8 @@ const BUTTON_WIDTH = 0.04;  /* Part of dottium cell */
 const BUTTON_CELLS = 8.65;  /* Dottium screen width in cells */
 const BUTTON_MAX_WIDTH = 1.7; /* Max in CSS px, as dottium */
 
-/* Thin dashed lines between cells, same as SVG print, parts of cell */
-const GRID_WIDTH = 0.01; /* SVG 0.1 of 10 mm cell */
-const GRID_DASH  = [0.05, 0.15, 0.10, 0.15, 0.10, 0.15, 0.10, 0.15, 0.05, 0.0]; /* Half dash at corners */
+/* Thin dashed lines between cells, one device pixel wide, dash same as SVG print in parts of cell */
+const GRID_DASH = [0.05, 0.15, 0.10, 0.15, 0.10, 0.15, 0.10, 0.15, 0.05, 0.0]; /* Half dash at corners */
 
 /* Title, buttons, info and instructions grow with board */
 const ELEMENT_SCALE_BASE_CELL = 47;  /* Cell size where scale is 1, same screen as dottium 50 */
@@ -114,11 +113,11 @@ function uiValuesDraw(context, board) {
 /* Draw thin dashed lines between cells, pattern repeats once per cell */
 function uiGridDraw(context, board) {
     const pixelRatio = window.devicePixelRatio || 1;
-    const gridWidth  = Math.max(1, Math.round(GRID_WIDTH * globals.cellSize * pixelRatio)) / pixelRatio; /* Whole device pixels */
-    const gridShift  = uiLineShift(gridWidth);
+    const gridWidth  = 1 / pixelRatio;   /* One device pixel, always sharp */
+    const gridShift  = 0.5 / pixelRatio; /* Center of the pixel */
 
     context.save();
-    context.translate(gridShift, gridShift); /* Odd width sits on whole pixels */
+    context.translate(gridShift, gridShift); /* Line fills one whole pixel */
     context.beginPath();
     context.lineWidth   = gridWidth;
     context.strokeStyle = INK_COLOR;
